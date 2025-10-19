@@ -21,7 +21,7 @@ def create_map(center: list = [35.6762, 139.6503], zoom: int = 10) -> geemap.Map
     Returns:
         geemap.Map オブジェクト
     """
-    Map = geemap.Map(center=center, zoom=zoom)
+    Map = geemap.Map(center=center, zoom=zoom, ee_initialize=False)
     return Map
 
 
@@ -118,7 +118,7 @@ def create_split_map(left_layer: ee.Image, right_layer: ee.Image,
             'palette': ['blue', 'cyan', 'yellow', 'orange', 'red']
         }
 
-    Map = geemap.Map()
+    Map = geemap.Map(ee_initialize=False)
     Map.split_map(
         left_layer=left_layer,
         right_layer=right_layer,
