@@ -6,11 +6,16 @@ Google Earth Engine (GEE) の AlphaEarth Foundations (AEF) を活用した地理
 
 このプロジェクトは、AlphaEarth Foundations の衛星埋め込みデータセット（GOOGLE/SATELLITE_EMBEDDING/V1/ANNUAL）を使用した以下の地理空間分析機能の原理検討を目的としています。
 
+### 実装済みの機能
+
+1. **年次変化の可視化** ✅: 2 つの異なる年の衛星データを比較し、地表の変化を検出
+2. **建物検出（キプロス）** ✅: 参照地点との類似度に基づいて建物をポリゴンとして検出
+3. **農地検出（熊本）** ✅: 水田と畑を別々に検出し、ポリゴンとして出力
+
 ### 実装予定の機能
 
-1. **年次変化の可視化**: 2 つの異なる年の衛星データを比較し、地表の変化を検出
-2. **高変化ホットスポットの検出**: 特定領域内で大きな変化が発生した場所を特定
-3. **類似地点の検索（セマンティック検索）**: 参照地点と類似した地理空間特性を持つ場所を検索
+1. **高変化ホットスポットの検出**: 特定領域内で大きな変化が発生した場所を特定
+2. **類似地点の検索（セマンティック検索）**: 参照地点と類似した地理空間特性を持つ場所を検索
 
 ## AlphaEarth Foundations について
 
@@ -112,14 +117,20 @@ AF_Samples/
 ├── notebooks/                         # Jupyter Notebooks
 │   ├── 01_setup_and_authentication.ipynb    # 環境設定と認証
 │   ├── 02_temporal_change_analysis.ipynb    # 年次変化分析
+│   ├── 03_building_detection_cyprus.ipynb   # 建物検出（キプロス）
+│   ├── 04_agriculture_detection.ipynb       # 農地検出（水田・畑）
 │   ├── 03_change_hotspots.ipynb             # ホットスポット検出
 │   └── 04_similarity_search.ipynb           # 類似性検索
 ├── src/                               # 共通ユーティリティ
 │   ├── __init__.py
 │   ├── gee_utils.py                   # GEE関連ユーティリティ
 │   └── visualization.py               # 可視化ヘルパー関数
+├── output/                            # 出力ファイル
+│   └── *.geojson                     # 検出結果（GeoJSON）
 └── docs/                              # ドキュメント
-    └── AlphaEarthFoundationsサンプルプログラム開発計画.md
+    ├── AlphaEarthFoundationsサンプルプログラム開発計画.md
+    ├── building_detection_implementation_plan.md
+    └── agriculture_detection_implementation_plan.md
 ```
 
 ## 使用方法
